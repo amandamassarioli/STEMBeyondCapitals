@@ -1,0 +1,79 @@
+.olympiads-page {
+    width: 100%;
+}
+
+/* Header */
+.olympiads-header {
+    background: var(--color-bg-secondary);
+    padding: var(--spacing-2xl) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Filters Section */
+.olympiads-filters-section {
+    background: var(--color-bg-primary);
+    padding: var(--spacing-lg) 0;
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 73px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+/* Time Filters */
+.time-filters {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.time-btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: var(--color-bg-secondary);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: var(--font-family);
+}
+
+.time-btn:hover {
+    border-color: var(--color-accent-secondary);
+    color: var(--color-text-primary);
+}
+
+.time-btn.active {
+    background: var(--color-accent-purple);
+    border-color: var(--color-accent-purple);
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .olympiads-filters-section {
+        top: 65px;
+    }
+
+    .time-filters {
+        width: 100%;
+    }
+
+    .time-btn {
+        flex: 1;
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-sm);
+    }
+
+    .category-filters {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .category-btn {
+        white-space: nowrap;
+    }
+}
