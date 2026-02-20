@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { getArticles } from '../lib/sanity'
 import ArticleCard from '../components/ArticleCard'
 import './Articles.css'
 
 function Articles() {
+    const { t } = useTranslation()
     const [articles, setArticles] = useState([])
     const [filteredArticles, setFilteredArticles] = useState([])
     const [loading, setLoading] = useState(true)
@@ -52,9 +54,9 @@ function Articles() {
             {/* Header */}
             <section className="articles-header">
                 <div className="container">
-                    <h1 className="page-title">Articles</h1>
+                    <h1 className="page-title">{t('articles.title')}</h1>
                     <p className="page-description">
-                        Explore our collection of STEM articles, tutorials, and resources to enhance your learning journey.
+                        {t('articles.description')}
                     </p>
                 </div>
             </section>
@@ -71,7 +73,7 @@ function Articles() {
                             </svg>
                             <input
                                 type="text"
-                                placeholder="Search articles..."
+                                placeholder={t('articles.search')}
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 className="search-input"
@@ -106,7 +108,7 @@ function Articles() {
                     ) : filteredArticles.length > 0 ? (
                         <>
                             <div className="results-count">
-                                Showing {filteredArticles.length} {filteredArticles.length === 1 ? 'article' : 'articles'}
+                                {t('articles.showing')} {filteredArticles.length} {filteredArticles.length === 1 ? t('articles.article') : t('articles.articles')}
                             </div>
                             <div className="grid grid-3">
                                 {filteredArticles.map((article) => (
@@ -117,11 +119,11 @@ function Articles() {
                     ) : (
                         <div className="empty-state">
                             <div className="empty-icon">📚</div>
-                            <h3>No articles found</h3>
+                            <h3>{t('articles.noneFound')}</h3>
                             <p>
                                 {searchQuery || selectedCategory !== 'All'
-                                    ? 'Try adjusting your filters or search query.'
-                                    : 'Check back soon for new content!'}
+                                    ? t('articles.adjustFilters')
+                                    : t('articles.checkBack')}
                             </p>
                         </div>
                     )}

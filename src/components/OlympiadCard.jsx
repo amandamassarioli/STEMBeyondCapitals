@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import './OlympiadCard.css'
 
 function OlympiadCard({ olympiad }) {
+    const { t, i18n } = useTranslation()
     const [timeLeft, setTimeLeft] = useState('')
 
     useEffect(() => {
@@ -15,14 +17,14 @@ function OlympiadCard({ olympiad }) {
                 const hours = Math.floor((difference / (1000 * 60 * 60)) % 24)
 
                 if (days > 0) {
-                    setTimeLeft(`${days} day${days !== 1 ? 's' : ''} left`)
+                    setTimeLeft(t('olympiads.card.daysLeft', { count: days }))
                 } else if (hours > 0) {
-                    setTimeLeft(`${hours} hour${hours !== 1 ? 's' : ''} left`)
+                    setTimeLeft(t('olympiads.card.hoursLeft', { count: hours }))
                 } else {
-                    setTimeLeft('Starting soon')
+                    setTimeLeft(t('olympiads.card.startingSoon'))
                 }
             } else {
-                setTimeLeft('Event passed')
+                setTimeLeft(t('olympiads.card.eventPassed'))
             }
         }
 
@@ -34,7 +36,7 @@ function OlympiadCard({ olympiad }) {
 
     const formatDate = (dateString) => {
         const date = new Date(dateString)
-        return date.toLocaleDateString('en-US', {
+        return date.toLocaleDateString(i18n.language === 'pt' ? 'pt-BR' : 'en-US', {
             year: 'numeric',
             month: 'long',
             day: 'numeric'
@@ -79,7 +81,7 @@ function OlympiadCard({ olympiad }) {
                                 <circle cx="12" cy="12" r="10" />
                                 <polyline points="12 6 12 12 16 14" />
                             </svg>
-                            <span>Deadline: {formatDate(olympiad.deadline)}</span>
+                            <span>{t('olympiads.card.deadline')}: {formatDate(olympiad.deadline)}</span>
                         </div>
                     )}
                 </div>
@@ -90,7 +92,7 @@ function OlympiadCard({ olympiad }) {
                         rel="noopener noreferrer"
                         className="olympiad-register-btn"
                     >
-                        Register Now →
+                        {t('olympiads.card.register')}
                     </a>
                 )}
             </div>

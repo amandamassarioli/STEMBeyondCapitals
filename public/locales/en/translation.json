@@ -1,0 +1,45 @@
+{
+    "navbar": {
+        "home": "Home",
+        "about": "About",
+        "articles": "Articles",
+        "olympiads": "Olympiads",
+        "team": "Team",
+        "contact": "Contact"
+    },
+    "home": {
+        "welcome": "Welcome to STEM Beyond Capitals",
+        "hero": {
+            "subtitle": "Empowering students to excel in STEM education and olympiad competitions",
+            "description": "Discover resources, articles, and opportunities to advance your journey in Science, Technology, Engineering, and Mathematics.",
+            "exploreArticles": "Explore Articles",
+            "viewOlympiads": "View Olympiads"
+        },
+        "mission": {
+            "title": "Our Mission",
+            "description": "We believe that every student deserves access to quality STEM education and opportunities, regardless of their location. Our platform connects students with resources, competitions, and a community of like-minded individuals passionate about science and technology.",
+            "studentsReached": "Students Reached",
+            "olympiadsFeatured": "Olympiads Featured",
+            "articlesPublished": "Articles Published"
+        },
+        "featured": {
+            "title": "Featured Articles",
+            "viewAll": "View All Articles →",
+            "empty": "No featured articles yet. Check back soon!"
+        },
+        "upcoming": {
+            "title": "Upcoming Olympiads",
+            "viewAll": "View All Olympiads →",
+            "empty": "No upcoming olympiads at the moment. Check back soon!"
+        },
+        "cta": {
+            "title": "Ready to Start Your STEM Journey?",
+            "description": "Join our community and get access to exclusive resources, articles, and olympiad opportunities.",
+            "button": "Learn More About Us"
+        }
+    },
+    "language": {
+        "en": "English",
+        "pt": "Português"
+    }
+}

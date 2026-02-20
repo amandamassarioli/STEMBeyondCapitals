@@ -1,16 +1,19 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import LanguageSwitcher from './LanguageSwitcher'
 import './Navbar.css'
 
 function Navbar() {
+    const { t } = useTranslation()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const location = useLocation()
 
     const navLinks = [
-        { path: '/', label: 'Home' },
-        { path: '/about', label: 'About' },
-        { path: '/articles', label: 'Articles' },
-        { path: '/olympiads', label: 'Olympiads' },
+        { path: '/', label: t('navbar.home') },
+        { path: '/about', label: t('navbar.about') },
+        { path: '/articles', label: t('navbar.articles') },
+        { path: '/olympiads', label: t('navbar.olympiads') },
     ]
 
     const isActive = (path) => location.pathname === path
@@ -34,6 +37,7 @@ function Navbar() {
                                 {link.label}
                             </Link>
                         ))}
+                        <LanguageSwitcher />
                     </div>
 
                     {/* Mobile Menu Button */}
@@ -62,6 +66,9 @@ function Navbar() {
                             {link.label}
                         </Link>
                     ))}
+                    <div className="mobile-language-switcher">
+                        <LanguageSwitcher />
+                    </div>
                 </div>
             </div>
         </nav>

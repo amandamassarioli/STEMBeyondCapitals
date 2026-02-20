@@ -1,0 +1,46 @@
+{
+    "navbar": {
+        "home": "Início",
+        "about": "Sobre",
+        "articles": "Artigos",
+        "olympiads": "Olimpíadas",
+        "team": "Equipe",
+        "contact": "Contato"
+    },
+    "home": {
+        "welcome": "Bem-vindo ao STEM Beyond Capitals",
+        "hero": {
+            "subtitle": "Capacitando estudantes a se destacarem na educação STEM e em competições olímpicas",
+            "description": "Descubra recursos, artigos e oportunidades para avançar em sua jornada em Ciência, Tecnologia, Engenharia e Matemática.",
+            "exploreArticles": "Explorar Artigos",
+            "viewOlympiads": "Ver Olimpíadas"
+        },
+        "mission": {
+            "title": "Nossa Missão",
+            "description": "Acreditamos que todo estudante merece acesso a educação STEM de qualidade e oportunidades, independentemente de sua localização. Nossa plataforma conecta estudantes com recursos, competições e uma comunidade de indivíduos com interesses semelhantes e apaixonados por ciência e tecnologia.",
+            "studentsReached": "Alunos Alcançados",
+            "olympiadsFeatured": "Olimpíadas em Destaque",
+            "articlesPublished": "Artigos Publicados"
+        },
+        "featured": {
+            "title": "Artigos em Destaque",
+            "viewAll": "Ver Todos os Artigos →",
+            "empty": "Ainda não há artigos em destaque. Volte em breve!"
+        },
+        "upcoming": {
+            "title": "Próximas Olimpíadas",
+            "viewAll": "Ver Todas as Olimpíadas →",
+            "empty": "Nenhuma olimpíada próxima no momento. Volte em breve!"
+        },
+        "cta": {
+            "title": "Pronto para Começar Sua Jornada STEM?",
+            "description": "Junte-se à nossa comunidade e tenha acesso a recursos exclusivos, artigos e oportunidades olímpicas.",
+            "button": "Saiba Mais Sobre Nós"
+        }
+    },
+    "language": {
+        "en": "English",
+        "pt": "Português"
+    }
+}
+}

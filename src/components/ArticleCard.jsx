@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import './ArticleCard.css'
 
 function ArticleCard({ article }) {
+    const { t, i18n } = useTranslation()
     const formatDate = (dateString) => {
         const date = new Date(dateString)
-        return date.toLocaleDateString('en-US', {
+        return date.toLocaleDateString(i18n.language === 'pt' ? 'pt-BR' : 'en-US', {
             year: 'numeric',
             month: 'long',
             day: 'numeric'
@@ -28,7 +30,7 @@ function ArticleCard({ article }) {
                 )}
                 <div className="article-meta">
                     {article.author && (
-                        <span className="article-author">By {article.author}</span>
+                        <span className="article-author">{t('article.by', { author: article.author, defaultValue: `By ${article.author}` })}</span>
                     )}
                     {article.publishedAt && (
                         <span className="article-date">{formatDate(article.publishedAt)}</span>
@@ -36,7 +38,7 @@ function ArticleCard({ article }) {
                 </div>
                 {article.slug && (
                     <Link to={`/articles/${article.slug.current || article.slug}`} className="article-link">
-                        Read More →
+                        {t('article.readMore', { defaultValue: 'Read More →' })}
                     </Link>
                 )}
             </div>

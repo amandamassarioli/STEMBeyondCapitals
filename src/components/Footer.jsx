@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import './Footer.css'
 
 function Footer() {
+    const { t } = useTranslation()
     const currentYear = new Date().getFullYear()
 
     return (
@@ -11,22 +13,22 @@ function Footer() {
                     <div className="footer-section">
                         <h3 className="footer-title">STEM Beyond Capitals</h3>
                         <p className="footer-description">
-                            Empowering students to excel in STEM education and olympiad competitions.
+                            {t('footer.description', { defaultValue: 'Empowering students to excel in STEM education and olympiad competitions.' })}
                         </p>
                     </div>
 
                     <div className="footer-section">
-                        <h4 className="footer-heading">Quick Links</h4>
+                        <h4 className="footer-heading">{t('footer.links')}</h4>
                         <div className="footer-links">
-                            <Link to="/" className="footer-link">Home</Link>
-                            <Link to="/about" className="footer-link">About</Link>
-                            <Link to="/articles" className="footer-link">Articles</Link>
-                            <Link to="/olympiads" className="footer-link">Olympiads</Link>
+                            <Link to="/" className="footer-link">{t('navbar.home')}</Link>
+                            <Link to="/about" className="footer-link">{t('navbar.about')}</Link>
+                            <Link to="/articles" className="footer-link">{t('navbar.articles')}</Link>
+                            <Link to="/olympiads" className="footer-link">{t('navbar.olympiads')}</Link>
                         </div>
                     </div>
 
                     <div className="footer-section">
-                        <h4 className="footer-heading">Connect</h4>
+                        <h4 className="footer-heading">{t('footer.followUs')}</h4>
                         <div className="footer-social">
                             <a href="#" className="social-link" aria-label="Twitter">
                                 <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
@@ -52,7 +54,7 @@ function Footer() {
 
                 <div className="footer-bottom">
                     <p className="footer-copyright">
-                        © {currentYear} STEM Beyond Capitals. All rights reserved.
+                        © {currentYear} STEM Beyond Capitals. {t('footer.rights')}
                     </p>
                 </div>
             </div>

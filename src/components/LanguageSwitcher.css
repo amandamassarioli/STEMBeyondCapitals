@@ -1,0 +1,44 @@
+.language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 20px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.language-switcher button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 4px;
+}
+
+.language-switcher button:hover {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.language-switcher button:disabled {
+    color: #fff;
+    cursor: default;
+    font-weight: 700;
+}
+
+.language-switcher span {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.mobile-language-switcher {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .language-switcher {
+        margin-left: 0;
+    }
+}

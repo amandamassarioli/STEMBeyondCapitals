@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom'
 import { getFeaturedArticles, getUpcomingOlympiads } from '../lib/sanity'
 import ArticleCard from '../components/ArticleCard'
 import OlympiadCard from '../components/OlympiadCard'
+import { useTranslation } from 'react-i18next'
 import './Home.css'
 
 function Home() {
+    const { t } = useTranslation()
     const [featuredArticles, setFeaturedArticles] = useState([])
     const [upcomingOlympiads, setUpcomingOlympiads] = useState([])
     const [loading, setLoading] = useState(true)
@@ -38,17 +40,17 @@ function Home() {
                             STEM Beyond Capitals
                         </h1>
                         <p className="hero-subtitle">
-                            Empowering students to excel in STEM education and olympiad competitions
+                            {t('home.hero.subtitle')}
                         </p>
                         <p className="hero-description">
-                            Discover resources, articles, and opportunities to advance your journey in Science, Technology, Engineering, and Mathematics.
+                            {t('home.hero.description')}
                         </p>
                         <div className="hero-actions">
                             <Link to="/articles" className="btn btn-primary">
-                                Explore Articles
+                                {t('home.hero.exploreArticles')}
                             </Link>
                             <Link to="/olympiads" className="btn btn-secondary">
-                                View Olympiads
+                                {t('home.hero.viewOlympiads')}
                             </Link>
                         </div>
                     </div>
@@ -59,24 +61,22 @@ function Home() {
             <section className="section mission-section">
                 <div className="container">
                     <div className="mission-content">
-                        <h2 className="section-title text-center">Our Mission</h2>
+                        <h2 className="section-title text-center">{t('home.mission.title')}</h2>
                         <p className="section-description text-center">
-                            We believe that every student deserves access to quality STEM education and opportunities,
-                            regardless of their location. Our platform connects students with resources, competitions,
-                            and a community of like-minded individuals passionate about science and technology.
+                            {t('home.mission.description')}
                         </p>
                         <div className="mission-stats">
                             <div className="stat-card">
                                 <div className="stat-number">500+</div>
-                                <div className="stat-label">Students Reached</div>
+                                <div className="stat-label">{t('home.mission.studentsReached')}</div>
                             </div>
                             <div className="stat-card">
                                 <div className="stat-number">50+</div>
-                                <div className="stat-label">Olympiads Featured</div>
+                                <div className="stat-label">{t('home.mission.olympiadsFeatured')}</div>
                             </div>
                             <div className="stat-card">
                                 <div className="stat-number">100+</div>
-                                <div className="stat-label">Articles Published</div>
+                                <div className="stat-label">{t('home.mission.articlesPublished')}</div>
                             </div>
                         </div>
                     </div>
@@ -87,9 +87,9 @@ function Home() {
             <section className="section featured-section">
                 <div className="container">
                     <div className="section-header">
-                        <h2 className="section-title">Featured Articles</h2>
+                        <h2 className="section-title">{t('home.featured.title')}</h2>
                         <Link to="/articles" className="section-link">
-                            View All Articles →
+                            {t('home.featured.viewAll')}
                         </Link>
                     </div>
                     {loading ? (
@@ -106,7 +106,7 @@ function Home() {
                         </div>
                     ) : (
                         <div className="empty-state">
-                            <p>No featured articles yet. Check back soon!</p>
+                            <p>{t('home.featured.empty')}</p>
                         </div>
                     )}
                 </div>
@@ -116,9 +116,9 @@ function Home() {
             <section className="section olympiads-section">
                 <div className="container">
                     <div className="section-header">
-                        <h2 className="section-title">Upcoming Olympiads</h2>
+                        <h2 className="section-title">{t('home.upcoming.title')}</h2>
                         <Link to="/olympiads" className="section-link">
-                            View All Olympiads →
+                            {t('home.upcoming.viewAll')}
                         </Link>
                     </div>
                     {loading ? (
@@ -135,7 +135,7 @@ function Home() {
                         </div>
                     ) : (
                         <div className="empty-state">
-                            <p>No upcoming olympiads at the moment. Check back soon!</p>
+                            <p>{t('home.upcoming.empty')}</p>
                         </div>
                     )}
                 </div>
@@ -145,12 +145,12 @@ function Home() {
             <section className="section cta-section">
                 <div className="container">
                     <div className="cta-content">
-                        <h2 className="cta-title">Ready to Start Your STEM Journey?</h2>
+                        <h2 className="cta-title">{t('home.cta.title')}</h2>
                         <p className="cta-description">
-                            Join our community and get access to exclusive resources, articles, and olympiad opportunities.
+                            {t('home.cta.description')}
                         </p>
                         <Link to="/about" className="btn btn-primary">
-                            Learn More About Us
+                            {t('home.cta.button')}
                         </Link>
                     </div>
                 </div>

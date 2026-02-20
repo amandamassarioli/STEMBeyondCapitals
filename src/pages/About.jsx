@@ -1,15 +1,17 @@
+import { useTranslation } from 'react-i18next'
 import './About.css'
 
 function About() {
+    const { t } = useTranslation()
     return (
         <div className="about">
             {/* Hero Section */}
             <section className="about-hero">
                 <div className="container">
                     <div className="about-hero-content animate-fade-in">
-                        <h1 className="about-title">About STEM Beyond Capitals</h1>
+                        <h1 className="about-title">{t('about.hero.title')}</h1>
                         <p className="about-subtitle">
-                            Breaking barriers and expanding opportunities in STEM education for students everywhere
+                            {t('about.hero.subtitle')}
                         </p>
                     </div>
                 </div>
@@ -21,32 +23,25 @@ function About() {
                     <div className="about-content">
                         <div className="about-card">
                             <div className="card-icon">🎯</div>
-                            <h2>Our Mission</h2>
+                            <h2>{t('about.mission.title')}</h2>
                             <p>
-                                To democratize access to quality STEM education and olympiad opportunities,
-                                ensuring that every student, regardless of their geographic location or background,
-                                has the resources and support needed to pursue excellence in science, technology,
-                                engineering, and mathematics.
+                                {t('about.mission.description')}
                             </p>
                         </div>
 
                         <div className="about-card">
                             <div className="card-icon">🔭</div>
-                            <h2>Our Vision</h2>
+                            <h2>{t('about.vision.title')}</h2>
                             <p>
-                                A world where talent and passion for STEM are the only prerequisites for success,
-                                where students from all regions have equal opportunities to compete, learn, and
-                                innovate at the highest levels of academic excellence.
+                                {t('about.vision.description')}
                             </p>
                         </div>
 
                         <div className="about-card">
                             <div className="card-icon">💡</div>
-                            <h2>Our Values</h2>
+                            <h2>{t('about.values.title')}</h2>
                             <p>
-                                We believe in accessibility, excellence, community, and innovation. We're committed
-                                to providing free, high-quality resources and fostering a supportive environment
-                                where students can learn from each other and grow together.
+                                {t('about.values.description')}
                             </p>
                         </div>
                     </div>
@@ -56,41 +51,37 @@ function About() {
             {/* What We Do */}
             <section className="section what-we-do-section">
                 <div className="container">
-                    <h2 className="section-title text-center">What We Do</h2>
+                    <h2 className="section-title text-center">{t('about.whatWeDo.title')}</h2>
                     <div className="features-grid">
                         <div className="feature-card">
                             <div className="feature-icon">📚</div>
-                            <h3>Educational Resources</h3>
+                            <h3>{t('about.whatWeDo.education.title')}</h3>
                             <p>
-                                Curated articles, tutorials, and study materials covering various STEM topics
-                                to help students prepare for olympiads and deepen their understanding.
+                                {t('about.whatWeDo.education.description')}
                             </p>
                         </div>
 
                         <div className="feature-card">
                             <div className="feature-icon">🏆</div>
-                            <h3>Olympiad Information</h3>
+                            <h3>{t('about.whatWeDo.olympiads.title')}</h3>
                             <p>
-                                Comprehensive database of STEM olympiads, including registration deadlines,
-                                preparation tips, and success stories from past participants.
+                                {t('about.whatWeDo.olympiads.description')}
                             </p>
                         </div>
 
                         <div className="feature-card">
                             <div className="feature-icon">🤝</div>
-                            <h3>Community Building</h3>
+                            <h3>{t('about.whatWeDo.community.title')}</h3>
                             <p>
-                                Connect with like-minded students, share experiences, and collaborate on
-                                projects to create a supportive STEM learning community.
+                                {t('about.whatWeDo.community.description')}
                             </p>
                         </div>
 
                         <div className="feature-card">
                             <div className="feature-icon">🎓</div>
-                            <h3>Mentorship</h3>
+                            <h3>{t('about.whatWeDo.mentorship.title')}</h3>
                             <p>
-                                Access guidance from experienced olympiad participants and STEM professionals
-                                who understand the challenges and opportunities in competitive academics.
+                                {t('about.whatWeDo.mentorship.description')}
                             </p>
                         </div>
                     </div>
@@ -101,25 +92,11 @@ function About() {
             <section className="section our-story-section">
                 <div className="container">
                     <div className="story-content">
-                        <h2 className="section-title">Our Story</h2>
+                        <h2 className="section-title">{t('about.story.title')}</h2>
                         <div className="story-text">
-                            <p>
-                                STEM Beyond Capitals was born from a simple observation: talented students in
-                                smaller cities and regions often lack access to the same resources and opportunities
-                                as those in major metropolitan areas. This disparity creates an uneven playing field
-                                in competitive academics, particularly in olympiad competitions.
-                            </p>
-                            <p>
-                                We started this platform to bridge that gap. By centralizing information about
-                                olympiads, providing quality educational content, and building a supportive community,
-                                we're working to ensure that every student with a passion for STEM has the tools they
-                                need to succeed.
-                            </p>
-                            <p>
-                                Today, we're proud to serve hundreds of students from diverse backgrounds, helping
-                                them discover opportunities, prepare for competitions, and connect with peers who
-                                share their passion for learning and innovation.
-                            </p>
+                            <p>{t('about.story.p1')}</p>
+                            <p>{t('about.story.p2')}</p>
+                            <p>{t('about.story.p3')}</p>
                         </div>
                     </div>
                 </div>
@@ -128,34 +105,34 @@ function About() {
             {/* Impact Stats */}
             <section className="section impact-section">
                 <div className="container">
-                    <h2 className="section-title text-center">Our Impact</h2>
+                    <h2 className="section-title text-center">{t('about.impact.title')}</h2>
                     <div className="impact-grid">
                         <div className="impact-card">
                             <div className="impact-number">500+</div>
-                            <div className="impact-label">Students Reached</div>
+                            <div className="impact-label">{t('about.impact.students')}</div>
                             <p className="impact-description">
-                                Across multiple countries and regions
+                                {t('about.impact.countries')}
                             </p>
                         </div>
                         <div className="impact-card">
                             <div className="impact-number">50+</div>
-                            <div className="impact-label">Olympiads Featured</div>
+                            <div className="impact-label">{t('about.impact.olympiads')}</div>
                             <p className="impact-description">
-                                Covering Math, Science, and Technology
+                                {t('about.impact.subjects')}
                             </p>
                         </div>
                         <div className="impact-card">
                             <div className="impact-number">100+</div>
-                            <div className="impact-label">Articles Published</div>
+                            <div className="impact-label">{t('about.impact.articles')}</div>
                             <p className="impact-description">
-                                Free educational resources for all
+                                {t('about.impact.resources')}
                             </p>
                         </div>
                         <div className="impact-card">
                             <div className="impact-number">95%</div>
-                            <div className="impact-label">Satisfaction Rate</div>
+                            <div className="impact-label">{t('about.impact.satisfaction')}</div>
                             <p className="impact-description">
-                                From our community members
+                                {t('about.impact.members')}
                             </p>
                         </div>
                     </div>

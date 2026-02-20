@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { getOlympiads } from '../lib/sanity'
 import OlympiadCard from '../components/OlympiadCard'
 import './Olympiads.css'
 
 function Olympiads() {
+    const { t } = useTranslation()
     const [olympiads, setOlympiads] = useState([])
     const [filteredOlympiads, setFilteredOlympiads] = useState([])
     const [loading, setLoading] = useState(true)
@@ -56,9 +58,9 @@ function Olympiads() {
             {/* Header */}
             <section className="olympiads-header">
                 <div className="container">
-                    <h1 className="page-title">Olympiads</h1>
+                    <h1 className="page-title">{t('olympiads.title')}</h1>
                     <p className="page-description">
-                        Discover STEM olympiad competitions, registration deadlines, and prepare for success.
+                        {t('olympiads.description')}
                     </p>
                 </div>
             </section>
@@ -73,13 +75,13 @@ function Olympiads() {
                                 onClick={() => setShowPast(false)}
                                 className={`time-btn ${!showPast ? 'active' : ''}`}
                             >
-                                Upcoming ({upcomingCount})
+                                {t('olympiads.upcoming')} ({upcomingCount})
                             </button>
                             <button
                                 onClick={() => setShowPast(true)}
                                 className={`time-btn ${showPast ? 'active' : ''}`}
                             >
-                                Past ({pastCount})
+                                {t('olympiads.past')} ({pastCount})
                             </button>
                         </div>
 
@@ -111,7 +113,7 @@ function Olympiads() {
                     ) : filteredOlympiads.length > 0 ? (
                         <>
                             <div className="results-count">
-                                Showing {filteredOlympiads.length} {showPast ? 'past' : 'upcoming'} {filteredOlympiads.length === 1 ? 'olympiad' : 'olympiads'}
+                                {t('olympiads.showing')} {filteredOlympiads.length} {showPast ? t('olympiads.past').toLowerCase() : t('olympiads.upcoming').toLowerCase()} {filteredOlympiads.length === 1 ? t('olympiads.olympiad') : t('olympiads.olympiads')}
                             </div>
                             <div className="grid grid-3">
                                 {filteredOlympiads.map((olympiad) => (
@@ -122,13 +124,13 @@ function Olympiads() {
                     ) : (
                         <div className="empty-state">
                             <div className="empty-icon">🏆</div>
-                            <h3>No olympiads found</h3>
+                            <h3>{t('olympiads.noneFound')}</h3>
                             <p>
                                 {selectedCategory !== 'All'
-                                    ? 'Try selecting a different category.'
+                                    ? t('olympiads.adjustFilters')
                                     : showPast
-                                        ? 'No past olympiads in our database yet.'
-                                        : 'No upcoming olympiads at the moment. Check back soon!'}
+                                        ? t('olympiads.noPast')
+                                        : t('olympiads.noUpcoming')}
                             </p>
                         </div>
                     )}
